@@ -1,0 +1,5 @@
+# Optional SDK dependencies for Python 3.12 / 3.13 environments with prebuilt wheels.
+# Even without these installed, parser.py supports Gemini via the REST API (httpx)
+# whenever GEMINI_API_KEY is set, and falls back deterministically otherwise.
+google-genai>=1.0.0
+pymupdf>=1.25.0

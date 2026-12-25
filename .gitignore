@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+apps/web/node_modules/
+.venv/
+services/scraper/.venv/
+__pycache__/
+*.py[cod]
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+apps/web/next-env.d.ts
+
+# Env files
+.env
+.env.local
+apps/web/.env
+apps/web/.env.local
+services/scraper/.env
+
+# SQLite local DB
+apps/web/prisma/*.db
+apps/web/prisma/*.db-journal
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Internship {
+  id               String        @id @default(cuid())
+  dedupeHash       String        @unique
+  title            String
+  company          String
+  source           String        // "Internshala" | "Indeed" | "Naukri" | "PublicAPI"
+  applyUrl         String
+  location         String
+  mode             String        // "Remote" | "Hybrid" | "Onsite"
+  stipendMin       Int           @default(0)
+  stipendMax       Int           @default(0)
+  stipendText      String        // e.g., "₹15,000 - ₹25,000/month" or "Unpaid"
+  duration         String        // e.g., "3 Months"
+  domain           String        // "Web Development" | "Python Developer" | "Full Stack" | "AI/ML" | "Data Science" | "Cybersecurity" | "Backend"
+  postedDate       DateTime      @default(now())
+  rawDescription   String
+  summary          String        // 2-sentence explanation of what the internship is for
+  mustHaveSkills   String[]
+  niceToHaveSkills String[]
+  resumeChecklist  String[]
+  createdAt        DateTime      @default(now())
+  tracker          TrackerEntry?
+}
+
+model TrackerEntry {
+  id           String     @id @default(cuid())
+  internshipId String     @unique
+  internship   Internship @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  status       String     // "Saved" | "Applied" | "Interviewing" | "Rejected"
+  notes        String?
+  updatedAt    DateTime   @updatedAt
+}
+
+model UserProfile {
+  id         String   @id @default("default")
+  resumeText String   @default("")
+  skills     String[]
+  updatedAt  DateTime @updatedAt
+}
+
+model SyncLog {
+  id           String   @id @default(cuid())
+  trigger      String   @default("manual") // "manual" | "scheduled"
+  syncedAt     DateTime @default(now())
+  itemsFound   Int      @default(0)
+  itemsAdded   Int      @default(0)
+  itemsUpdated Int      @default(0)
+  status       String   @default("success") // "success" | "partial" | "failed"
+  errors       String?  // JSON string of warnings / source errors
+}
