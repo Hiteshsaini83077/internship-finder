@@ -6,6 +6,7 @@ import {
 } from "@/lib/prisma";
 import { calculateSkillMatch } from "@/lib/matcher";
 import type { InternshipDTO, TailorResultDTO } from "@/lib/types";
+import { normalizeScraperUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -88,9 +89,7 @@ export async function POST(
       profile.skills
     );
 
-    const scraperBase = (
-      process.env.SCRAPER_API_URL || "http://localhost:8000"
-    ).replace(/\/+$/, "");
+    const scraperBase = normalizeScraperUrl(process.env.SCRAPER_API_URL);
 
     try {
       const scraperRes = await fetch(`${scraperBase}/tailor`, {

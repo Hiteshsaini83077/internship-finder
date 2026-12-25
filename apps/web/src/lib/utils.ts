@@ -57,6 +57,22 @@ export function isValidHttpUrl(url: string): boolean {
 }
 
 /**
+ * Sanitizes SCRAPER_API_URL (handles accidental trailing slashes, whitespace,
+ * surrounding quotes, or pasted Markdown links like `[url](url)`).
+ */
+export function normalizeScraperUrl(raw?: string): string {
+  let value = (raw || "http://localhost:8000").trim();
+  // Strip surrounding quotes if accidentally included in hosting env UI
+  value = value.replace(/^["']+|["']+$/g, "").trim();
+  // Extract URL from accidental markdown link: [label](https://...)
+  const mdMatch = value.match(/^\[[^\]]*\]\((https?:\/\/[^)\s]+)\)$/i);
+  if (mdMatch) {
+    value = mdMatch[1].trim();
+  }
+  return value.replace(/\/+$/, "");
+}
+
+/**
  * Returns true when `url` points to a specific individual job/internship posting
  * rather than a generic search/category index page.
  */

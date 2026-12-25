@@ -5,6 +5,7 @@ import {
   serializeUserProfile,
 } from "@/lib/prisma";
 import { extractSkillsFromText } from "@/lib/matcher";
+import { normalizeScraperUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -48,9 +49,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const scraperBase = (
-      process.env.SCRAPER_API_URL || "http://localhost:8000"
-    ).replace(/\/+$/, "");
+    const scraperBase = normalizeScraperUrl(process.env.SCRAPER_API_URL);
 
     const outbound = new FormData();
     outbound.append("file", file, filename);
@@ -60,7 +59,7 @@ export async function POST(req: NextRequest) {
       scraperRes = await fetch(`${scraperBase}/resume/parse-pdf`, {
         method: "POST",
         body: outbound,
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(60000),
       });
     } catch (networkErr) {
       console.error("FastAPI PDF parser unreachable:", networkErr);

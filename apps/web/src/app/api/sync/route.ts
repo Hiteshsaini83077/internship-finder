@@ -3,6 +3,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { serializeSyncLog, upsertScrapedItems } from "@/lib/sync";
 import { DOMAINS } from "@/lib/types";
+import { normalizeScraperUrl } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -23,9 +24,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const scraperBase = (
-      process.env.SCRAPER_API_URL || "http://localhost:8000"
-    ).replace(/\/+$/, "");
+    const scraperBase = normalizeScraperUrl(process.env.SCRAPER_API_URL);
 
     const payload = {
       domains:
@@ -54,7 +53,7 @@ export async function POST(req: NextRequest) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(60000),
       });
     } catch (networkErr) {
       console.error("Could not reach FastAPI scraper:", networkErr);

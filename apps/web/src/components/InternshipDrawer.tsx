@@ -627,7 +627,7 @@ export function InternshipDrawer({
         </div>
 
         {/* Sticky Primary Apply CTA */}
-        <div className="flex flex-col gap-2 border-t border-border bg-background/95 px-6 py-4 backdrop-blur">
+        <div className="flex flex-col gap-1.5 border-t border-border bg-background/95 px-6 py-4 backdrop-blur">
           <Button asChild size="lg" className="w-full">
             <a
               href={safeApplyUrl}
@@ -640,12 +640,10 @@ export function InternshipDrawer({
               <ExternalLink className="h-4 w-4" />
             </a>
           </Button>
-          {!isDirectUrl && (
-            <p className="text-center text-[11px] text-muted-foreground">
-              This is a sample listing link — click Sync Live Listings for exact
-              direct postings.
-            </p>
-          )}
+          <p className="truncate text-center font-mono text-[10px] text-muted-foreground" title={safeApplyUrl}>
+            {isDirectUrl ? "Direct link: " : "Sample link: "}
+            {safeApplyUrl}
+          </p>
         </div>
       </aside>
     </div>
