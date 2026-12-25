@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -24,9 +24,9 @@ model Internship {
   postedDate       DateTime      @default(now())
   rawDescription   String
   summary          String        // 2-sentence explanation of what the internship is for
-  mustHaveSkills   String        @default("[]") // JSON string array for SQLite fallback
-  niceToHaveSkills String        @default("[]") // JSON string array for SQLite fallback
-  resumeChecklist  String        @default("[]") // JSON string array for SQLite fallback
+  mustHaveSkills   String[]
+  niceToHaveSkills String[]
+  resumeChecklist  String[]
   createdAt        DateTime      @default(now())
   tracker          TrackerEntry?
 }
@@ -43,7 +43,7 @@ model TrackerEntry {
 model UserProfile {
   id         String   @id @default("default")
   resumeText String   @default("")
-  skills     String   @default("[]") // JSON string array for SQLite fallback
+  skills     String[]
   updatedAt  DateTime @updatedAt
 }
 
